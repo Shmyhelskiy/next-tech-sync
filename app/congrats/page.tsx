@@ -1,3 +1,5 @@
+import UserForm from "@/components/congrats/UserForm";
+import UserTable from "@/components/congrats/UserTable";
 import { Participant } from "@/types/types";
 
 async function getData(): Promise<Participant[]> {
@@ -6,20 +8,20 @@ async function getData(): Promise<Participant[]> {
     const data: Participant[] = await res.json();
     return data;
   } catch (err) {
-
     console.log(err);
     return [];
   }
 }
 
 export default async function Page() {
-
   const tableData = await getData();
-  console.log(tableData);
   
   return (
-    <section>
-
+    <section 
+      className="w-full flex justify-center items-center flex-col gap-8 px-44"
+    >
+      <UserTable data={tableData}/>
+      <UserForm />
     </section>
   )
 }
